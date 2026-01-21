@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sản Phẩm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #007bff;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background-color: #007bff;
+            color: white;
+        }
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        table tr:hover {
+            background-color: #f0f0f0;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .info-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛍️ Quản Lý Sản Phẩm - Hoàn Tất Toàn Bộ Yêu Cầu</h1>
+    <div id="output"></div>
+
+    <script>
+        // Câu 1: Khai báo constructor function Product
+        function Product(id, name, price, quantity, category, isAvailable) {
+            this.id = id;
+            this.name = name;
+            this.price = price;
+            this.quantity = quantity;
+            this.category = category;
+            this.isAvailable = isAvailable;
+        }
+
+        // Câu 2: Khởi tạo mảng products gồm ít nhất 6 sản phẩm với 2 danh mục khác nhau
+        const products = [
+            new Product(1, "iPhone 15", 25000000, 5, "Electronics", true),
+            new Product(2, "Samsung Galaxy S24", 22000000, 3, "Electronics", true),
+            new Product(3, "iPad Pro", 32000000, 2, "Electronics", true),
+            new Product(4, "Phone Case", 500000, 15, "Accessories", true),
+            new Product(5, "Screen Protector", 300000, 0, "Accessories", false),
+            new Product(6, "USB Cable", 200000, 8, "Accessories", true),
+            new Product(7, "AirPods Pro", 8000000, 4, "Electronics", true),
+            new Product(8, "Phone Stand", 150000, 20, "Accessories", true)
+        ];
+
+        let output = '';
+
+        // Câu 1 & 2: Hiển thị danh sách sản phẩm
+        output += '<div class="container">';
+        output += '<h2>Câu 1 & 2: Constructor và Danh Sách Sản Phẩm (6 sản phẩm, 2 danh mục)</h2>';
+        output += '<table>';
+        output += '<tr><th>ID</th><th>Tên Sản Phẩm</th><th>Giá</th><th>Số Lượng</th><th>Danh Mục</th><th>Trạng Thái</th></tr>';
+        products.forEach(p => {
+            const status = p.isAvailable ? '✅ Đang bán' : '❌ Ngừng bán';
+            output += `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.price.toLocaleString('vi-VN')} VND</td><td>${p.quantity}</td><td>${p.category}</td><td>${status}</td></tr>`;
+        });
+        output += '</table>';
+        output += '</div>';
+
+        // Câu 3: Tạo mảng mới chỉ chứa: name, price
+        output += '<div class="container">';
+        output += '<h2>Câu 3: Mảng Chỉ Chứa Tên và Giá</h2>';
+        const productNamePrice = products.map(product => ({
+            name: product.name,
+            price: product.price
+        }));
+        output += '<table>';
+        output += '<tr><th>Tên Sản Phẩm</th><th>Giá</th></tr>';
+        productNamePrice.forEach(p => {
+            output += `<tr><td>${p.name}</td><td>${p.price.toLocaleString('vi-VN')} VND</td></tr>`;
+        });
+        output += '</table>';
+        output += '</div>';
+
+        // Câu 4: Lọc sản phẩm còn hàng
+        output += '<div class="container">';
+        output += '<h2>Câu 4: Sản Phẩm Còn Hàng (quantity > 0)</h2>';
+        const productsInStock = products.filter(product => product.quantity > 0);
+        output += '<table>';
+        output += '<tr><th>Tên Sản Phẩm</th><th>Số Lượng</th><th>Giá</th><th>Danh Mục</th></tr>';
+        productsInStock.forEach(p => {
+            output += `<tr><td>${p.name}</td><td>${p.quantity}</td><td>${p.price.toLocaleString('vi-VN')} VND</td><td>${p.category}</td></tr>`;
+        });
+        output += '</table>';
+        output += `<p style="margin-top: 15px;"><strong>Tổng số sản phẩm còn hàng: ${productsInStock.length}</strong></p>`;
+        output += '</div>';
+
+        // Câu 5: Kiểm tra giá >= 30.000.000
+        output += '<div class="container">';
+        output += '<h2>Câu 5: Kiểm Tra Sản Phẩm Có Giá ≥ 30.000.000</h2>';
+        const hasPriceOver30M = products.some(product => product.price >= 30000000);
+        if (hasPriceOver30M) {
+            output += '<div class="success">✅ Có sản phẩm có giá >= 30.000.000</div>';
+            const expensiveProducts = products.filter(p => p.price >= 30000000);
+            output += '<table>';
+            output += '<tr><th>Tên Sản Phẩm</th><th>Giá</th></tr>';
+            expensiveProducts.forEach(p => {
+                output += `<tr><td>${p.name}</td><td>${p.price.toLocaleString('vi-VN')} VND</td></tr>`;
+            });
+            output += '</table>';
+        } else {
+            output += '<div class="warning">❌ Không có sản phẩm có giá >= 30.000.000</div>';
+        }
+        output += '</div>';
+
+        // Câu 6: Kiểm tra Accessories
+        output += '<div class="container">';
+        output += '<h2>Câu 6: Kiểm Tra Sản Phẩm Accessories Đang Bán</h2>';
+        const accessoriesProducts = products.filter(p => p.category === "Accessories");
+        const allAccessoriesAvailable = accessoriesProducts.every(product => product.isAvailable === true);
+        if (allAccessoriesAvailable) {
+            output += '<div class="success">✅ Tất cả sản phẩm Accessories đều đang được bán (isAvailable = true)</div>';
+        } else {
+            output += '<div class="warning">❌ Không phải tất cả sản phẩm Accessories đều đang bán</div>';
+        }
+        output += '<table>';
+        output += '<tr><th>Tên Sản Phẩm</th><th>Trạng Thái</th><th>Số Lượng</th></tr>';
+        accessoriesProducts.forEach(p => {
+            const status = p.isAvailable ? '✅ Đang bán' : '❌ Ngừng bán';
+            output += `<tr><td>${p.name}</td><td>${status}</td><td>${p.quantity}</td></tr>`;
+        });
+        output += '</table>';
+        output += '</div>';
+
+        // Câu 7: Tính tổng giá trị kho
+        output += '<div class="container">';
+        output += '<h2>Câu 7: Tính Tổng Giá Trị Kho Hàng (price × quantity)</h2>';
+        const totalInventoryValue = products.reduce((sum, product) => {
+            return sum + (product.price * product.quantity);
+        }, 0);
+        output += `<div class="info-box"><strong>Tổng Giá Trị Kho Hàng: ${totalInventoryValue.toLocaleString('vi-VN')} VND</strong></div>`;
+        output += '<table>';
+        output += '<tr><th>Tên Sản Phẩm</th><th>Giá (VND)</th><th>Số Lượng</th><th>Giá Trị (VND)</th></tr>';
+        products.forEach(p => {
+            const value = p.price * p.quantity;
+            output += `<tr><td>${p.name}</td><td>${p.price.toLocaleString('vi-VN')}</td><td>${p.quantity}</td><td>${value.toLocaleString('vi-VN')}</td></tr>`;
+        });
+        output += '</table>';
+        output += '</div>';
+
+        // Câu 8: Dùng for...of để duyệt
+        output += '<div class="container">';
+        output += '<h2>Câu 8: Duyệt Mảng Với for...of (Tên - Danh Mục - Trạng Thái)</h2>';
+        output += '<pre>';
+        for (const product of products) {
+            const status = product.isAvailable ? "Đang bán" : "Ngừng bán";
+            output += `${product.name} - ${product.category} - ${status}\n`;
+        }
+        output += '</pre>';
+        output += '</div>';
+
+        // Câu 9: Dùng for...in để duyệt thuộc tính
+        output += '<div class="container">';
+        output += '<h2>Câu 9: Duyệt Thuộc Tính Với for...in (Ví Dụ: Sản Phẩm Đầu Tiên)</h2>';
+        const firstProduct = products[0];
+        output += '<pre>';
+        for (const key in firstProduct) {
+            output += `${key}: ${firstProduct[key]}\n`;
+        }
+        output += '</pre>';
+        output += '</div>';
+
+        // Câu 10: Sản phẩm đang bán và còn hàng
+        output += '<div class="container">';
+        output += '<h2>Câu 10: Danh Sách Sản Phẩm Đang Bán Và Còn Hàng</h2>';
+        const availableAndInStock = products
+            .filter(product => product.isAvailable === true && product.quantity > 0)
+            .map(product => product.name);
+        output += '<ul>';
+        availableAndInStock.forEach((name, index) => {
+            output += `<li>${index + 1}. ${name}</li>`;
+        });
+        output += '</ul>';
+        output += `<div class="info-box"><strong>Tổng số sản phẩm đang bán và còn hàng: ${availableAndInStock.length}</strong></div>`;
+        output += '</div>';
+
+        document.getElementById('output').innerHTML = output;
+    </script>
+</body>
+</html>
